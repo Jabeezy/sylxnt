@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — SYLXNT</title>
+  <meta name="description" content="Sylxnt — Las Vegas hip-hop artist. Raw lyricism, cinematic sound. Signed to Free Agent Music / Warner ADA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header {
+      padding: calc(var(--nav-h) + 4rem) 2.5rem 3rem;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'STORY';
+      position: absolute;
+      right: -1rem;
+      bottom: -2rem;
+      font-family: var(--font-display);
+      font-size: 14rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.015);
+      letter-spacing: -.04em;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .page-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.02em;
+    }
+    .page-title em { color: var(--gold); font-style: italic; }
+
+    /* ── BIO LAYOUT ── */
+    .bio-section { background: var(--black); }
+    .bio-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .bio-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+    .bio-headline em { color: var(--gold); font-style: italic; }
+
+    .bio-text {
+      font-size: .98rem;
+      color: var(--white-dim);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .bio-text strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .bio-pullquote {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2.5rem 0;
+    }
+    .bio-pullquote p {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    .bio-actions {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .bio-sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    .bio-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .bio-card-header {
+      background: var(--black-4);
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(201,168,76,.08);
+    }
+    .bio-card-label {
+      font-family: var(--font-condensed);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .bio-card-body { padding: 1.25rem; }
+    .bio-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      gap: 1rem;
+    }
+    .bio-card-row:last-child { border-bottom: none; }
+    .bio-card-key {
+      font-family: var(--font-condensed);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      color: var(--white-faint);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .bio-card-val {
+      font-family: var(--font-condensed);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--white-dim);
+      text-align: right;
+    }
+    .bio-card-val.gold { color: var(--gold); }
+
+    .social-card { }
+    .social-card-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .social-card-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: background .2s;
+      font-family: var(--font-condensed);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--white-dim);
+    }
+    .social-card-link:last-child { border-bottom: none; }
+    .social-card-link:hover { background: var(--black-4); color: var(--gold); }
+    .social-card-link span { font-size: .7rem; color: var(--white-faint); }
+    .social-card-link:hover span { color: var(--gold-dim); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--black-2);
+      border-top: 1px solid rgba(201,168,76,.08);
+      border-bottom: 1px solid rgba(201,168,76,.08);
+      padding: 2rem 2.5rem;
+    }
+    .stats-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 0 2rem;
+      border-right: 1px solid rgba(255,255,255,.06);
+      text-align: center;
+    }
+    .stat-item:first-child { padding-left: 0; text-align: left; }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-condensed);
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      margin-top: .35rem;
+    }
+
+    @media (max-width: 900px) {
+      .bio-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .bio-sidebar { position: static; }
+    }
+    @media (max-width: 768px) {
+      .page-header { padding: calc(var(--nav-h) + 2.5rem) 1.25rem 2rem; }
+      .bio-inner { padding: 0 1.25rem 4rem; }
+      .stats-bar { padding: 2rem 1.25rem; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .stat-item { padding: 0; text-align: left; border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo">SYL<span>XNT</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label" style="animation: fadeIn .5s forwards">The Artist</div>
+    <h1 class="page-title" style="animation: fadeUp .7s .15s var(--ease-out) both">
+      The<br><em>Story</em>
+    </h1>
+  </div>
+</header>
+
+
+
+<!-- BIO -->
+<section class="bio-section" aria-labelledby="bio-heading">
+  <div class="bio-inner">
+    <div>
+      <div class="section-label reveal" id="bio-heading">Biography</div>
+
+      <h2 class="bio-headline reveal" data-delay="75">
+        Built on Bars.<br><em>Forged in Silence.</em>
+      </h2>
+
+      <p class="bio-text reveal" data-delay="100">
+        <strong>Sylxnt</strong> is a Las Vegas-based hip-hop artist carving a lane defined by raw lyricism, cinematic sound design, and an uncompromising creative vision. Drawing from lived experience and a fearless approach to storytelling, every track is a chapter in an ongoing narrative.
+      </p>
+
+      <div class="bio-pullquote reveal" data-delay="125">
+        <p>"Every track is a chapter in an ongoing story."</p>
+      </div>
+
+      <p class="bio-text reveal" data-delay="150">
+        Signed to <strong>Free Agent Music</strong> — a label distributed through <strong>Warner ADA</strong> — Sylxnt operates at the intersection of independent artistry and major-label reach. That balance defines the sound: the authenticity of someone with nothing to prove and the infrastructure to put it everywhere.
+      </p>
+
+      <p class="bio-text reveal" data-delay="175">
+        A regular fixture on the Las Vegas hip-hop circuit, Sylxnt has performed at <strong>Taverna</strong> and Discovery Showcase events alongside some of the region's top emerging talent — building a reputation as a live performer whose energy translates off-record.
+      </p>
+
+      <div class="bio-actions reveal" data-delay="200">
+        <a href="music.html" class="btn btn-gold">Hear the Music</a>
+        <a href="contact.html" class="btn btn-ghost">Booking</a>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="bio-sidebar reveal" data-delay="100" aria-label="Artist details">
+      <div class="bio-card">
+        <div class="bio-card-header">
+          <div class="bio-card-label">Artist Info</div>
+        </div>
+        <div class="bio-card-body">
+          <div class="bio-card-row">
+            <span class="bio-card-key">Genre</span>
+            <span class="bio-card-val">Hip-Hop</span>
+          </div>
+          <div class="bio-card-row">
+            <span class="bio-card-key">Based In</span>
+            <span class="bio-card-val">Las Vegas, NV</span>
+          </div>
+          <div class="bio-card-row">
+            <span class="bio-card-key">Label</span>
+            <span class="bio-card-val gold">Free Agent Music</span>
+          </div>
+          <div class="bio-card-row">
+            <span class="bio-card-key">Distribution</span>
+            <span class="bio-card-val gold">Warner ADA</span>
+          </div>
+          <div class="bio-card-row">
+            <span class="bio-card-key">Status</span>
+            <span class="bio-card-val gold">Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-card social-card">
+        <div class="bio-card-header">
+          <div class="bio-card-label">Socials &amp; Links</div>
+        </div>
+        <div class="social-card-links">
+          <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener" class="social-card-link">
+            Instagram <span>@sylxnt ↗</span>
+          </a>
+          <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener" class="social-card-link">
+            YouTube <span>@sylxnt ↗</span>
+          </a>
+          <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener" class="social-card-link">
+            Spotify <span>Stream ↗</span>
+          </a>
+          <a href="https://music.apple.com/us/artist/sylxnt/1429327530" target="_blank" rel="noopener" class="social-card-link">
+            Apple Music <span>Listen ↗</span>
+          </a>
+          <a href="https://on.soundcloud.com/zz6QOZiFPZKw4lITuk" target="_blank" rel="noopener" class="social-card-link">
+            SoundCloud <span>Stream ↗</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SYL<span>XNT</span></div>
+      <div class="footer-sub">Free Agent Music &nbsp;·&nbsp; Warner ADA &nbsp;·&nbsp; Las Vegas</div>
+      <div class="social-strip" style="margin-top:1.25rem">
+        <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/sylxnt/1429327530" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="music.html">Music</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Sylxnt. All rights reserved.</span>
+    <span>Free Agent Music &amp; Warner ADA</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

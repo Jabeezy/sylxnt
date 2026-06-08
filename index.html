@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYLXNT</title>
+  <meta name="description" content="Sylxnt — Las Vegas hip-hop artist. Raw lyricism, cinematic sound. Signed to Free Agent Music / Warner ADA.">
+  <meta property="og:title" content="SYLXNT">
+  <meta property="og:description" content="Las Vegas hip-hop. Raw lyricism. Cinematic sound.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(201,168,76,.07) 0%, transparent 70%);
+    }
+    .hero-bg-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      padding: 4rem 2.5rem 2rem;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text { flex: 1; max-width: 640px; }
+    .hero-eyebrow {
+      font-family: var(--font-condensed);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeIn .6s .1s forwards;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 10rem);
+      font-weight: 900;
+      line-height: .88;
+      letter-spacing: -.02em;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp .9s .25s var(--ease-out) forwards;
+    }
+    .hero-name .gold-line {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+    .hero-tagline {
+      font-family: var(--font-condensed);
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: 1.5rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp .7s .45s var(--ease-out) forwards;
+    }
+    .hero-tagline span { color: var(--white-faint); margin: 0 .6em; font-size: .65rem; }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .7s .6s var(--ease-out) forwards;
+    }
+    .hero-meta {
+      position: absolute;
+      right: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeIn .8s .8s forwards;
+    }
+    .hero-meta-item {
+      text-align: right;
+      border-right: 1px solid rgba(201,168,76,.3);
+      padding-right: 1rem;
+    }
+    .hero-meta-label {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+    }
+    .hero-meta-val {
+      font-family: var(--font-condensed);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--white-dim);
+      margin-top: .15rem;
+    }
+
+    /* ── HERO RELEASE BAR ── */
+    .hero-release-bar {
+      background: var(--black-3);
+      border-top: 1px solid rgba(201,168,76,.12);
+      padding: 1rem 2.5rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeIn .6s 1s forwards;
+    }
+    .hero-release-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .release-pill {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      padding: .3rem .75rem;
+      border-radius: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .release-art {
+      width: 42px;
+      height: 42px;
+      background: var(--black-5);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .release-art svg { opacity: .4; }
+    .release-info { flex: 1; min-width: 0; }
+    .release-title {
+      font-family: var(--font-condensed);
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .release-meta {
+      font-size: .72rem;
+      color: var(--white-faint);
+      font-family: var(--font-condensed);
+      letter-spacing: .06em;
+      margin-top: .1rem;
+    }
+    .release-progress {
+      flex: 0 0 120px;
+      height: 2px;
+      background: rgba(255,255,255,.08);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .release-progress-fill {
+      height: 100%;
+      width: 38%;
+      background: var(--gold);
+      border-radius: 1px;
+    }
+    .release-cta {
+      font-family: var(--font-condensed);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      transition: opacity .2s;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+    .release-cta:hover { opacity: .7; }
+    .release-cta::after { content: '↗'; font-size: .8em; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--black-2);
+      padding: 5rem 2.5rem;
+    }
+    .about-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-number {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(201,168,76,.08);
+      line-height: 1;
+      margin-bottom: -.5rem;
+    }
+    .about-body {
+      font-size: .95rem;
+      color: var(--white-dim);
+      line-height: 1.8;
+      margin: 1.25rem 0 2rem;
+      max-width: 480px;
+    }
+    .about-credits {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .about-credit-item { }
+    .about-credit-label {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+    }
+    .about-credit-val {
+      font-family: var(--font-condensed);
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: .2rem;
+      letter-spacing: .04em;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-visual-box {
+      aspect-ratio: 3/4;
+      background: var(--black-4);
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual-box::after {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 900;
+      font-style: italic;
+      color: rgba(201,168,76,.06);
+      letter-spacing: -.02em;
+      position: absolute;
+    }
+    .about-visual-corner {
+      position: absolute;
+      width: 24px; height: 24px;
+    }
+    .about-visual-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .about-visual-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .about-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .85;
+    }
+
+    /* ── SHOWS SECTION ── */
+    .shows { background: var(--black); }
+    .shows-grid {
+      display: grid;
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid rgba(201,168,76,.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .show-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 0;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      align-items: center;
+      transition: background .2s;
+    }
+    .show-row:last-child { border-bottom: none; }
+    .show-row:hover { background: rgba(201,168,76,.03); }
+    .show-row.upcoming { background: rgba(201,168,76,.04); }
+    .show-row.upcoming:hover { background: rgba(201,168,76,.07); }
+    .show-date-block { }
+    .show-month {
+      font-family: var(--font-condensed);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .show-day {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .show-info { padding: 0 1rem; }
+    .show-venue {
+      font-family: var(--font-condensed);
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--white);
+    }
+    .show-location {
+      font-size: .78rem;
+      color: var(--white-faint);
+      margin-top: .2rem;
+      font-family: var(--font-condensed);
+      letter-spacing: .06em;
+    }
+    .show-status {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 1px;
+    }
+    .show-status.upcoming { background: var(--gold); color: var(--black); }
+    .show-status.past { background: transparent; color: var(--white-faint); border: 1px solid rgba(255,255,255,.1); }
+
+    /* ── PLATFORMS ── */
+    .platforms { background: var(--black-2); }
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.04);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+    .platform-card {
+      background: var(--black-2);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      transition: background .2s;
+    }
+    .platform-card:hover { background: var(--black-3); }
+    .platform-name {
+      font-family: var(--font-condensed);
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--white);
+    }
+    .platform-arrow {
+      font-size: .7rem;
+      color: var(--gold);
+      margin-top: auto;
+      padding-top: .75rem;
+      font-family: var(--font-condensed);
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: gap .2s;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+    .platform-card:hover .platform-arrow { gap: .6rem; }
+
+    @media (max-width: 768px) {
+      .hero-content { padding: 2rem 1.25rem 1rem; }
+      .hero-meta { display: none; }
+      .hero-release-bar { padding: .75rem 1.25rem; }
+      .release-progress { display: none; }
+      .about-strip-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-visual { display: block; }
+      .about-visual-box { aspect-ratio: 4/3; max-height: 280px; }
+      .show-row { grid-template-columns: 70px 1fr auto; padding: 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo">SYL<span>XNT</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer" aria-hidden="true">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg">
+    <div class="hero-bg-lines" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Free Agent Music &nbsp;·&nbsp; Warner ADA &nbsp;·&nbsp; Las Vegas</p>
+      <h1 class="hero-name">
+        SYL
+        <span class="gold-line">XNT</span>
+      </h1>
+      <p class="hero-tagline">
+        Hip-Hop<span>·</span>Raw Lyricism<span>·</span>Cinematic Sound
+      </p>
+      <div class="hero-actions">
+        <a href="music.html" class="btn btn-gold">Stream Now</a>
+        <a href="about.html" class="btn btn-ghost">The Story</a>
+      </div>
+    </div>
+
+    <aside class="hero-meta" aria-label="Artist info">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Label</div>
+        <div class="hero-meta-val">Free Agent Music</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Distribution</div>
+        <div class="hero-meta-val">Warner ADA</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">Based In</div>
+        <div class="hero-meta-val">Las Vegas, NV</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Latest Release Bar -->
+  <div class="hero-release-bar">
+    <div class="hero-release-inner">
+      <span class="release-pill">Latest</span>
+      <div class="release-art" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div class="release-info">
+        <div class="release-title">They Waiting</div>
+        <div class="release-meta">Sylxnt &nbsp;·&nbsp; Single &nbsp;·&nbsp; 2025</div>
+      </div>
+      <div class="release-progress" aria-hidden="true">
+        <div class="release-progress-fill"></div>
+      </div>
+      <a href="https://open.spotify.com/album/6YTOsThV1vodUvKvOvjlW4?si=Qv8Qg3ifTL-nnm2DDw6J6Q" target="_blank" rel="noopener" class="release-cta" aria-label="Stream They Waiting on Spotify">Stream</a>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- ABOUT STRIP -->
+<section class="about-strip" aria-labelledby="about-heading">
+  <div class="about-strip-inner">
+    <div class="reveal">
+      <div class="about-number" aria-hidden="true">01</div>
+      <div class="section-label" id="about-heading">The Artist</div>
+      <h2 class="section-title">Built on Bars.<br><em>Forged in Silence.</em></h2>
+      <p class="about-body">
+        Las Vegas-based hip-hop artist carving a lane defined by raw lyricism, cinematic sound design, and an uncompromising creative vision. Signed to Free Agent Music and distributed through Warner ADA — operating at the intersection of independent artistry and major-label reach.
+      </p>
+      <div class="about-credits">
+        <div class="about-credit-item">
+          <div class="about-credit-label">Label</div>
+          <div class="about-credit-val">Free Agent Music</div>
+        </div>
+        <div class="about-credit-item">
+          <div class="about-credit-label">Dist.</div>
+          <div class="about-credit-val">Warner ADA</div>
+        </div>
+        <div class="about-credit-item">
+          <div class="about-credit-label">City</div>
+          <div class="about-credit-val">Las Vegas</div>
+        </div>
+      </div>
+      <br>
+      <a href="about.html" class="btn btn-outline-gold" style="margin-top:.5rem">Full Story &rarr;</a>
+    </div>
+
+    <div class="reveal about-visual" data-delay="150" aria-hidden="true">
+      <div class="about-visual-box">
+        <div class="about-visual-corner tl"></div>
+         <img class="about-img" src="images/sylxnt.png" alt="Sylxnt" loading="lazy">
+  <div class="about-visual-corner br"></div>
+        <div class="about-visual-corner br"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- SHOWS -->
+<section class="section shows" aria-labelledby="shows-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="about-number" style="margin-bottom:-.5rem" aria-hidden="true">02</div>
+      <div class="section-label" id="shows-heading">Live</div>
+      <h2 class="section-title">Shows</h2>
+    </div>
+
+    <div class="shows-grid reveal" data-delay="100">
+      <div class="show-row upcoming" role="row">
+        <div class="show-date-block">
+          <div class="show-month">TBA</div>
+          <div class="show-day">—</div>
+        </div>
+        <div class="show-info">
+          <div class="show-venue">Next Show</div>
+          <div class="show-location">Las Vegas, NV &nbsp;·&nbsp; Venue TBA</div>
+        </div>
+        <span class="show-status upcoming">Upcoming</span>
+      </div>
+
+      <div class="show-row" role="row">
+        <div class="show-date-block">
+          <div class="show-month">May</div>
+          <div class="show-day">21</div>
+        </div>
+        <div class="show-info">
+          <div class="show-venue">Kevin's Discovery Showcase Unplugged</div>
+          <div class="show-location">Taverna &nbsp;·&nbsp; Las Vegas, NV</div>
+        </div>
+        <span class="show-status past">Past</span>
+      </div>
+
+      <div class="show-row" role="row">
+        <div class="show-date-block">
+          <div class="show-month">Jan</div>
+          <div class="show-day">22</div>
+        </div>
+        <div class="show-info">
+          <div class="show-venue">Kevin's Discovery Showcase Unplugged #8</div>
+          <div class="show-location">Taverna &nbsp;·&nbsp; Las Vegas, NV</div>
+        </div>
+        <span class="show-status past">Past</span>
+      </div>
+
+      <div class="show-row" role="row">
+        <div class="show-date-block">
+          <div class="show-month">Sept</div>
+          <div class="show-day">24</div>
+        </div>
+        <div class="show-info">
+          <div class="show-venue">Hip Hop Happy Hour</div>
+          <div class="show-location">Taverna &nbsp;·&nbsp; Las Vegas, NV</div>
+        </div>
+        <span class="show-status past">Past</span>
+      </div>
+    </div>
+
+    <div class="reveal" data-delay="150" style="margin-top:2rem">
+      <a href="contact.html" class="btn btn-ghost">Book Sylxnt &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="gold-rule">
+
+<!-- PLATFORMS -->
+<section class="section-sm platforms" aria-labelledby="platforms-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" id="platforms-heading">Stream &amp; Follow</div>
+      <h2 class="section-title">Find Sylxnt<br><em>Everywhere</em></h2>
+    </div>
+    <div class="platforms-grid reveal" data-delay="100">
+      <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener" class="platform-card" aria-label="Sylxnt on Spotify">
+        <div class="platform-name">Spotify</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">Stream all releases</div>
+        <div class="platform-arrow">Listen <span aria-hidden="true">↗</span></div>
+      </a>
+      <a href="https://music.apple.com/us/artist/sylxnt/1429327530" target="_blank" rel="noopener" class="platform-card" aria-label="Sylxnt on Apple Music">
+        <div class="platform-name">Apple Music</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">Available now</div>
+        <div class="platform-arrow">Listen <span aria-hidden="true">↗</span></div>
+      </a>
+      <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener" class="platform-card" aria-label="Sylxnt on YouTube">
+        <div class="platform-name">YouTube</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">Videos &amp; content</div>
+        <div class="platform-arrow">Watch <span aria-hidden="true">↗</span></div>
+      </a>
+      <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener" class="platform-card" aria-label="Sylxnt on Instagram">
+        <div class="platform-name">Instagram</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">@sylxnt</div>
+        <div class="platform-arrow">Follow <span aria-hidden="true">↗</span></div>
+      </a>
+      <a href="https://on.soundcloud.com/zz6QOZiFPZKw4lITuk" target="_blank" rel="noopener" class="platform-card" aria-label="Sylxnt on SoundCloud">
+        <div class="platform-name">SoundCloud</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">Free streams</div>
+        <div class="platform-arrow">Stream <span aria-hidden="true">↗</span></div>
+      </a>
+      <a href="contact.html" class="platform-card" aria-label="Contact Sylxnt">
+        <div class="platform-name">Booking</div>
+        <div style="font-size:.75rem;color:var(--white-faint);font-family:var(--font-condensed);letter-spacing:.04em">Shows &amp; features</div>
+        <div class="platform-arrow">Inquire <span aria-hidden="true">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SYL<span>XNT</span></div>
+      <div class="footer-sub">Free Agent Music &nbsp;·&nbsp; Warner ADA &nbsp;·&nbsp; Las Vegas</div>
+      <div class="social-strip" style="margin-top:1.25rem">
+        <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/sylxnt/1429327530" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="music.html">Music</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Sylxnt. All rights reserved.</span>
+    <span>Free Agent Music &amp; Warner ADA</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

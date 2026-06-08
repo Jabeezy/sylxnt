@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — SYLXNT</title>
+  <meta name="description" content="Book Sylxnt for shows, features, and collaborations. Las Vegas hip-hop artist on Free Agent Music / Warner ADA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;500;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-header {
+      padding: calc(var(--nav-h) + 4rem) 2.5rem 3rem;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'BOOK';
+      position: absolute;
+      right: -1rem;
+      bottom: -2rem;
+      font-family: var(--font-display);
+      font-size: 14rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.015);
+      letter-spacing: -.04em;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .page-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.02em;
+    }
+    .page-title em { color: var(--gold); font-style: italic; }
+
+    /* ── CONTACT LAYOUT ── */
+    .contact-section { background: var(--black); padding: 0 2.5rem 6rem; }
+    .contact-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* ── FORM ── */
+    .contact-form { }
+    .form-intro {
+      font-size: .95rem;
+      color: var(--white-dim);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-condensed);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      margin-bottom: .5rem;
+    }
+    .form-label .req { color: var(--gold); margin-left: .2rem; }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--black-3);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 2px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      padding: .85rem 1rem;
+      transition: border-color .2s, background .2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold-dim);
+      background: var(--black-4);
+      box-shadow: 0 0 0 3px rgba(201,168,76,.08);
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--white-faint); }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a4540' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .form-select option { background: var(--black-3); color: var(--white); }
+    .form-textarea { min-height: 140px; resize: vertical; line-height: 1.6; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      font-size: .72rem;
+      color: var(--white-faint);
+      font-family: var(--font-condensed);
+      letter-spacing: .05em;
+    }
+
+    /* success state */
+    .form-success {
+      display: none;
+      padding: 2rem;
+      background: rgba(201,168,76,.06);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 2px;
+      text-align: center;
+    }
+    .form-success.show { display: block; }
+    .form-success-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-weight: 900;
+    }
+    .form-success-text {
+      font-family: var(--font-condensed);
+      font-size: .88rem;
+      color: var(--white-dim);
+      letter-spacing: .04em;
+    }
+
+    /* ── SIDEBAR INFO ── */
+    .contact-sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    .info-card {
+      background: var(--black-3);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .info-card-header {
+      background: var(--black-4);
+      padding: .85rem 1.25rem;
+      border-bottom: 1px solid rgba(201,168,76,.08);
+    }
+    .info-card-label {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .info-card-body { padding: 1.25rem; }
+    .info-item {
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-item-label {
+      font-family: var(--font-condensed);
+      font-size: .62rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--white-faint);
+      margin-bottom: .25rem;
+    }
+    .info-item-val {
+      font-family: var(--font-condensed);
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--white-dim);
+    }
+
+    .response-time {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 1.25rem;
+      background: rgba(201,168,76,.04);
+      border: 1px solid rgba(201,168,76,.12);
+      border-radius: 2px;
+    }
+    .response-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+    .response-text {
+      font-family: var(--font-condensed);
+      font-size: .72rem;
+      color: var(--white-dim);
+      letter-spacing: .06em;
+    }
+    .response-text strong { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-sidebar { position: static; }
+    }
+    @media (max-width: 768px) {
+      .page-header { padding: calc(var(--nav-h) + 2.5rem) 1.25rem 2rem; }
+      .contact-section { padding: 0 1.25rem 4rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo">SYL<span>XNT</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-drawer">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="music.html">Music</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label" style="animation: fadeIn .5s forwards">Get In Touch</div>
+    <h1 class="page-title" style="animation: fadeUp .7s .15s var(--ease-out) both">
+      Book<br><em>Sylxnt</em>
+    </h1>
+  </div>
+</header>
+
+<section class="contact-section" aria-labelledby="contact-heading">
+  <div class="contact-inner">
+    <div>
+      <p class="form-intro reveal" id="contact-heading">
+        For shows, features, collaborations, or press inquiries — use the form below. All serious inquiries get a response within 48 hours.
+      </p>
+
+      <form class="contact-form reveal" data-delay="75" id="contactForm" novalidate aria-label="Booking inquiry form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Name<span class="req" aria-hidden="true">*</span></label>
+            <input class="form-input" type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email<span class="req" aria-hidden="true">*</span></label>
+            <input class="form-input" type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required aria-required="true">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inquiry">Inquiry Type<span class="req" aria-hidden="true">*</span></label>
+          <select class="form-select" id="inquiry" name="inquiry" required aria-required="true">
+            <option value="" disabled selected>Select inquiry type</option>
+            <option value="booking">Show Booking</option>
+            <option value="feature">Feature / Collaboration</option>
+            <option value="press">Press / Interview</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="subject">Subject<span class="req" aria-hidden="true">*</span></label>
+          <input class="form-input" type="text" id="subject" name="subject" placeholder="Brief subject line" required aria-required="true">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Message<span class="req" aria-hidden="true">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="Tell us more about your inquiry, including dates, venue, and details where applicable..." required aria-required="true"></textarea>
+        </div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-gold" id="submitBtn">Send Inquiry</button>
+          <span class="form-note">* Required fields &nbsp;·&nbsp; Response within 48hrs</span>
+        </div>
+      </form>
+
+      <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+        <div class="form-success-icon">✓</div>
+        <div class="form-success-text">Message received. We'll be in touch within 48 hours.</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="contact-sidebar reveal" data-delay="100" aria-label="Contact info">
+      <div class="response-time" style="margin-bottom:1.5rem" role="status">
+        <div class="response-dot" aria-hidden="true"></div>
+        <div class="response-text"><strong>Active</strong> &nbsp;·&nbsp; Avg. response &lt; 48hrs</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-label">Booking Info</div>
+        </div>
+        <div class="info-card-body">
+          <div class="info-item">
+            <div class="info-item-label">Artist</div>
+            <div class="info-item-val">Sylxnt</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-label">Genre</div>
+            <div class="info-item-val">Hip-Hop</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-label">Based In</div>
+            <div class="info-item-val">Las Vegas, NV</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-label">Label</div>
+            <div class="info-item-val">Free Agent Music</div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-label">Distribution</div>
+            <div class="info-item-val">Warner ADA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-header">
+          <div class="info-card-label">Follow</div>
+        </div>
+        <div style="padding:1.25rem;display:flex;flex-direction:column;gap:.75rem">
+          <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener" class="btn btn-ghost" style="justify-content:center;width:100%">Instagram &nbsp;↗</a>
+          <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener" class="btn btn-ghost" style="justify-content:center;width:100%">YouTube &nbsp;↗</a>
+          <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener" class="btn btn-outline-gold" style="justify-content:center;width:100%">Spotify &nbsp;↗</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SYL<span>XNT</span></div>
+      <div class="footer-sub">Free Agent Music &nbsp;·&nbsp; Warner ADA &nbsp;·&nbsp; Las Vegas</div>
+      <div class="social-strip" style="margin-top:1.25rem">
+        <a href="https://instagram.com/sylxnt" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://youtube.com/@sylxnt" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://open.spotify.com/artist/7CVggddNl6TLtyuZ2h0ovD?si=ZV79AdzPSEyoQS7QY-Ua3w" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://music.apple.com/us/artist/sylxnt/1429327530" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="music.html">Music</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Sylxnt. All rights reserved.</span>
+    <span>Free Agent Music &amp; Warner ADA</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  const form = document.getElementById('contactForm');
+  const successBox = document.getElementById('formSuccess');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(field => {
+      if (!field.value.trim()) {
+        valid = false;
+        field.style.borderColor = 'rgba(139,26,26,.6)';
+        field.addEventListener('input', () => { field.style.borderColor = ''; }, { once: true });
+      }
+    });
+    if (!valid) return;
+
+    submitBtn.textContent = 'Sending…';
+    submitBtn.disabled = true;
+
+    setTimeout(() => {
+      form.style.display = 'none';
+      successBox.classList.add('show');
+    }, 800);
+  });
+</script>
+</body>
+</html>
